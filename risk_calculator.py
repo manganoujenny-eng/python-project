@@ -1,3 +1,4 @@
+##Dictionary Datatype
 locations = {
     "Buea":40,
     "Bamenda":70,
@@ -10,21 +11,32 @@ locations = {
     "Maroua":56,
     "Garoua":67
 }
-##create a list that stores all the location entered by the user
-locates = []
-for i in range(5):
-    location = input(f"Enter the location {i + 1} in the different region of cameroon:")
-##Add every location enter inside the list   
-    locates.append(location)
+#Function that helps to determined the safety status of the different locations
+def get_safety_status(locationName: str) -> str:
+    if locationName in locations:
+        score = locations[locationName]
 
-##Test every location entered by the user
-for location in locates:
-    if location in locations:
-       score = locations[location]
-
-       if score >= 50:
-          print (f"{location}: High risk")
+        if score >= 50:
+            print( "High Risk")       
+        else:
+            print( "Safe")
     else:
-        print (f"{location}: Safe")
-else:
-    print (f"{location} : Please enter a location found in the different regions of cameroon.")
+        print("Enter a location found in the different region of cameroon")
+
+# Main function
+def main():
+##create a list that stores all the location entered by the user
+    locates = []
+    for i in range(5):
+        location = input(f"Enter the location {i + 1} in the different region of cameroon:")
+##Add every location enter inside the list   
+        locates.append(location)
+
+##check each location entered by the user
+    for location in locates:
+       status = get_safety_status(location)
+##Display the safety state of the each location
+       print(f"{location}: {status}")
+       
+if __name__ == "__main__":
+    main()
