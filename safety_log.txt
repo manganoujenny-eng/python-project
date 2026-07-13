@@ -1,0 +1,10 @@
+13/07/2026, 16:24:06 - Buea: Low Risk  with a risk score of 40
+13/07/2026, 16:24:06 - Bamenda: High Risk  with a risk score of 70
+13/07/2026, 16:24:06 - Douala: Medium risk  with a risk score of 60
+13/07/2026, 16:24:06 - Baffoussam: Low Risk  with a risk score of 35
+13/07/2026, 16:24:06 - Ngoaundere: High Risk  with a risk score of 78
+13/07/2026, 16:24:06 - Bertoua: High Risk  with a risk score of 90
+13/07/2026, 16:24:06 - Ebolowa: Low Risk  with a risk score of 24
+13/07/2026, 16:24:06 - Yaounde: Low Risk  with a risk score of 10
+13/07/2026, 16:24:06 - Maroua: Medium risk  with a risk score of 56
+13/07/2026, 16:24:06 - Garoua: Medium risk  with a risk score of 67

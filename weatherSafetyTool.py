@@ -1,3 +1,5 @@
+from datetime import datetime
+
 ##Dictionary Datatype
 locations = {
     "Buea":40, "Bamenda":70,
@@ -24,19 +26,42 @@ def calculation_risk(location: str) -> str:
         return f"{location} : Location Not Found! Enter a location found in the different region of cameroon." 
 # Main function
 def main():
-##create a list that stores all the location entered by the user
-    locates = []
-    for i in range(5):
-        userInput = input(f"Enter the location {i + 1} in the different region of cameroon:")
-##Add every location enter inside the list   
-        locates.append(userInput)
 
-##check each location entered by the user
-    print("-----------Safety State Of Each Location----------")
-    for location in locates:
-       result = calculation_risk(location)
+    try:
+        #Read the different locations from the file 
+        with open("locations.txt", "r") as file:
+            locates = file.readlines()
+
+            ##check each location inside the text file
+            print("-----------Safety State Of Each Location----------")
+
+            #open the log file in append mode
+            with open("safety_log.txt", "a") as log_file:
+              for location in locates:
+
+                #to remove spaces
+                location = location.strip()
+                if location == "":
+                    continue
+                result = calculation_risk(location)
+
 ##Display the safety state of the each location
-       print(result)
+                print(result)
+
+                #Get the current date and time
+                timestamp = datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
+
+                #save the result inside the log file ku
+                log_file.write(f"{timestamp} - {result}\n")
+
+    except FileNotFoundError:
+        print("Error: Please there is no file named locations.txt.")
+        return
+    
+    except Exception as e:
+        print("An Error Occured:", e)
+        
+
        
 if __name__ == "__main__":
     main()
